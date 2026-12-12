@@ -32,25 +32,26 @@ HEAD = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A CAN bus shift light for the 2002–2006 MINI Cooper S (R53): printed housing, assembled light, free companion app, and the K-line + CAN bridge that feeds the R53 Logger · Flasher. Now with a tach-side housing for the MINI F56.">
-<meta property="og:title" content="R53 Shift Light">
-<meta property="og:description" content="Eight LEDs on the column shroud, fed by the engine's own CAN bus. Housing, assembled light, free app, and the K-line + CAN bridge.">
+<meta name="description" content="CAN bus shift light setups for the MINI R53 and F56. Find the right housing, wiring, companion app, USB firmware flasher and MINI project tools.">
+<meta property="og:title" content="MINI Shift Light for R53 and F56">
+<meta property="og:description" content="Eight LEDs in the driver’s sightline. Find your MINI setup, companion app and USB board firmware.">
 <meta property="og:image" content="https://ryansdesigns.geekopolis.com/shiftlight/assets/installed.webp">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0B1811">
+<meta name="theme-color" content="#f6f4ee">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230B1811'/%3E%3Crect x='5' y='11' width='4' height='10' fill='%232BF06A'/%3E%3Crect x='11' y='11' width='4' height='10' fill='%232BF06A'/%3E%3Crect x='17' y='11' width='4' height='10' fill='%23FFB000'/%3E%3Crect x='23' y='11' width='4' height='10' fill='%23FF2E2E'/%3E%3C/svg%3E">
 """
 
 
 def load_assets():
-    if os.path.exists(ASSETS):
-        return json.load(open(ASSETS))
-    # no assets.json: rebuild the map from the committed dist/assets so the hosted build
-    # still works; the preview needs the packed file
+    # Start with the committed build assets so a local, older packed map cannot
+    # hide newer images. The packed entries can still supply inline previews.
     out = {}
     for f in os.listdir(os.path.join(DIST, "assets")):
         k, ext = os.path.splitext(f)
         out[k] = {"ext": ext[1:]}
+    if os.path.exists(ASSETS):
+        with open(ASSETS, encoding="utf-8") as packed:
+            out.update(json.load(packed))
     return out
 
 

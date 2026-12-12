@@ -50,12 +50,13 @@ Sep 3 page came back after the no-cache fix. On Windows, which has no rsync, `sc
 same files to the same places.
 
 New images go in `dist/assets/` as WebP (photos) or PNG (the QR), referenced from the
-template as `{{ASSET:name}}`; add the key to `assets.json` if you regenerate the preview.
+template as `{{ASSET:name}}`; the hosted build and the inline preview can both use committed assets.
 
-The hero's LED bar is a port of `shiftlightRender()` from
-[esp32-shift-light-R53-mini](https://github.com/MrBlahhhh/esp32-shift-light-R53-mini)
-`src/shiftlight.cpp`, with the defaults from `settings.cpp`. If the firmware's fill or blink
-logic changes, change `barState()` in the template to match.
+The landing-page preview uses the R53 and F56 thresholds to demonstrate the strip response.
+It displays redline steadily. The board still blinks in use. Fitment and the separate USB,
+companion app, and vehicle software paths remain available with JavaScript disabled.
+The USB links use the shared flasher's R53 filter and F56 shift light device route.
+The R53 housing viewer loads its STL when opened.
 
 ## Where the pieces come from
 
@@ -111,6 +112,6 @@ jsdelivr; the fonts from Google Fonts. Everything else is in `dist/`.
 ## Open items
 
 - Prices: the $125 shift light is confirmed. Housing and bridge are placeholders; the three
-  logger unlocks (`appunlock`, `flashunlock`, `oemunlock`) are already shown as $25/$50/$50 in template.html. Housing ($19) and bridge ($189) are visible placeholders, not confirmed prices.
+  logger unlocks (`appunlock`, `flashunlock`, `oemunlock`) are already shown as $25/$50/$50 in template.html. The page asks visitors to request housing and bridge prices.
 - A photo of the fully assembled K-line + CAN bridge, and a clip of the bar going to redline.
 - Brand: the page says Ryan Racing; the store is Ryan's Designs.

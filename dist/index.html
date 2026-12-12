@@ -3,30 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A CAN bus shift light for the 2002–2006 MINI Cooper S (R53): printed housing, assembled light, free companion app, and the K-line + CAN bridge that feeds the R53 Logger · Flasher. Now with a tach-side housing for the MINI F56.">
-<meta property="og:title" content="R53 Shift Light">
-<meta property="og:description" content="Eight LEDs on the column shroud, fed by the engine's own CAN bus. Housing, assembled light, free app, and the K-line + CAN bridge.">
+<meta name="description" content="CAN bus shift light setups for the MINI R53 and F56. Find the right housing, wiring, companion app, USB firmware flasher and MINI project tools.">
+<meta property="og:title" content="MINI Shift Light for R53 and F56">
+<meta property="og:description" content="Eight LEDs in the driver’s sightline. Find your MINI setup, companion app and USB board firmware.">
 <meta property="og:image" content="https://ryansdesigns.geekopolis.com/shiftlight/assets/installed.webp">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0B1811">
+<meta name="theme-color" content="#f6f4ee">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230B1811'/%3E%3Crect x='5' y='11' width='4' height='10' fill='%232BF06A'/%3E%3Crect x='11' y='11' width='4' height='10' fill='%232BF06A'/%3E%3Crect x='17' y='11' width='4' height='10' fill='%23FFB000'/%3E%3Crect x='23' y='11' width='4' height='10' fill='%23FF2E2E'/%3E%3C/svg%3E">
-<title>R53 Shift Light</title>
+<title>MINI Shift Light for R53 and F56 · Ryan Racing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-  /* One committed world: solder-mask green, silkscreen white, copper hairlines, and the LED sweep
-     as the only saturated thing on the page. Painted explicitly so it holds on any host ground. */
   :root{
-    --bg:#0B1811; --bg2:#0F2017; --panel:#132A1F; --panel2:#183526; --ink:#08110C;
-    --line:rgba(216,148,89,.26); --line2:rgba(216,148,89,.5);
-    --copper:#D89459; --copper2:#B87A45;
-    --silk:#EEF3EC; --silk2:#C6D3C9; --mute:#8CA497;
-    --g:#2BF06A; --a:#FFB000; --r:#FF2E2E; --b:#3E8BFF;
-    --disp:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;
-    --body:'Schibsted Grotesk',system-ui,'Segoe UI',sans-serif;
+    --bg:#f6f4ee; --bg2:#ece8dd; --panel:#fffdf8; --panel2:#f0ece3; --ink:#fffaf1;
+    --line:#dad3c6; --line2:#a79b8d;
+    --copper:#a33722; --copper2:#a33722;
+    --silk:#231f1b; --silk2:#453e35; --mute:#62594f;
+    --g:#18a74b; --a:#ffb147; --r:#d64b34; --b:#2968bd;
+    --disp:'Barlow Condensed','Arial Narrow',Impact,sans-serif;
+    --body:'DM Sans',system-ui,'Segoe UI',sans-serif;
     --mono:'IBM Plex Mono','SFMono-Regular',Consolas,monospace;
-    --max:1240px; --gut:clamp(18px,4vw,48px);
+    --max:1280px; --gut:clamp(18px,4vw,48px);
   }
   *{box-sizing:border-box}
   [hidden]{display:none!important}   /* the img{display:block} rule below would otherwise beat the UA's hidden */
@@ -35,8 +33,8 @@
   a{color:inherit}
   img{display:block;max-width:100%;height:auto}
   h1,h2,h3{margin:0;font-family:var(--disp);font-weight:900;line-height:.92;letter-spacing:.005em;text-wrap:balance}
-  h2{font-size:clamp(44px,5.6vw,84px);text-transform:uppercase}
-  h3{font-size:clamp(26px,2.6vw,36px);text-transform:uppercase;font-weight:800;letter-spacing:.01em}
+  h2{font-size:clamp(40px,4.6vw,66px);line-height:.98;font-weight:800}
+  h3{font-size:clamp(25px,2.6vw,34px);font-weight:700;line-height:1.05}
   p{margin:0}
   .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);display:flex;align-items:center;gap:12px}
   .eyebrow::before{content:"";width:22px;height:1px;background:var(--copper2)}
@@ -44,63 +42,111 @@
   .mono{font-family:var(--mono)}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
   :focus-visible{outline:2px solid var(--a);outline-offset:3px}
-  @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
 
-  /* ---------- nav ---------- */
-  .nav{position:sticky;top:0;z-index:20;background:rgba(11,24,17,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .nav .wrap{display:flex;align-items:center;gap:28px;height:60px}
-  .mark{font-family:var(--disp);font-weight:900;font-size:24px;letter-spacing:.04em;text-decoration:none;display:flex;align-items:center;gap:10px}
-  .mark i{display:inline-grid;grid-template-columns:repeat(4,4px);gap:2px}
-  .mark i b{width:4px;height:10px;background:var(--g)} .mark i b:nth-child(3){background:var(--a)} .mark i b:nth-child(4){background:var(--r)}
-  .nav nav{display:flex;gap:22px;margin-left:auto;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-  .nav nav a{text-decoration:none;color:var(--silk2)} .nav nav a:hover{color:var(--silk)}
-  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:4px;font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap}
-  .btn.solid{background:var(--silk);color:var(--ink)} .btn.solid:hover{background:#fff}
-  .btn.ghost{border-color:var(--line2);color:var(--silk)} .btn.ghost:hover{background:rgba(216,148,89,.1)}
-  .btn.sm{padding:9px 14px;font-size:12px}
-  @media (max-width:820px){ .nav nav{display:none} }
-
-  /* ---------- hero ---------- */
-  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-  .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center;min-height:min(78vh,720px);padding-top:40px;padding-bottom:40px}
-  .hero h1{font-size:clamp(64px,8.6vw,136px);text-transform:uppercase}
+  .skip-link{position:fixed;z-index:30;left:16px;top:12px;transform:translateY(-150%);padding:12px 16px;background:var(--silk);color:var(--ink);border-radius:6px}
+  .skip-link:focus{transform:none}
+  :is(section,main)[id]{scroll-margin-top:100px}
+  .nav{position:sticky;top:0;z-index:20;background:rgba(246,244,238,.97);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;gap:22px;min-height:70px}
+  .mark{font-family:var(--disp);font-weight:800;font-size:25px;line-height:1;letter-spacing:.035em;text-decoration:none;display:inline-flex;align-items:center;gap:11px;white-space:nowrap}
+  .mark i{width:35px;height:35px;display:flex;align-items:center;justify-content:center;gap:2px;border-radius:9px;background:var(--silk)}
+  .mark i b{width:3px;height:10px;background:#92e690;transform:skew(-13deg)}
+  .mark i b:nth-child(2){height:13px}.mark i b:nth-child(3){height:16px;background:var(--a)}.mark i b:nth-child(4){height:19px;background:#fa5a3f}
+  .nav nav{display:flex;gap:clamp(13px,2.8vw,36px);margin:auto;font-size:14px;font-weight:700}
+  .nav nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--silk2);white-space:nowrap}
+  .nav nav a:hover{color:var(--copper);text-decoration:underline;text-underline-offset:4px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:11px 18px;border-radius:8px;font:700 15px/1.25 var(--body);text-align:center;text-decoration:none;border:1px solid transparent;cursor:pointer}
+  .btn.solid,.btn.red{background:var(--copper);color:#fff}
+  .btn.solid:hover,.btn.red:hover{background:#842a1b}
+  .btn.ghost{border-color:var(--line2);color:var(--silk);background:transparent}.btn.ghost:hover{background:var(--bg2)}
+  .btn.sm{padding:10px 14px;font-size:14px}
+  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--copper);outline-offset:4px}
+  .hero{border-bottom:1px solid var(--line)}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,5vw,78px);align-items:center;padding-top:clamp(36px,6vw,85px);padding-bottom:clamp(36px,6vw,84px)}
+  .hero .copy{display:grid;gap:21px;align-content:center}
+  .hero .eyebrow{font-weight:500;letter-spacing:.11em}
+  .hero h1{font-size:clamp(64px,7.15vw,108px);font-weight:800;line-height:.88;letter-spacing:-.025em;text-wrap:initial}
   .hero h1 em{font-style:normal;color:var(--copper)}
-  .hero .copy{display:grid;gap:22px;max-width:560px}
-  .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
-  .stage{position:relative;aspect-ratio:7/5;min-height:340px}
-  .stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none}
-  .stage .fallback{position:absolute;inset:0;object-fit:contain;opacity:.9}
-  .stage .hint{position:absolute;left:0;bottom:0;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-  .tach{position:absolute;right:0;top:0;text-align:right;pointer-events:none}
-  .tach .rpm{font-family:var(--disp);font-weight:900;font-size:clamp(56px,7vw,104px);line-height:.85;font-variant-numeric:tabular-nums;color:var(--silk)}
-  .tach .unit{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--mute);margin-top:6px}
-  .tach .gear{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--copper);margin-top:2px}
-  .bar{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;width:min(100%,330px)}
-  .bar i{height:18px;border-radius:2px;background:#1c2b23;border:1px solid rgba(255,255,255,.05);transition:background .06s linear,box-shadow .06s linear}
-  .decode{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--mute);line-height:1.8}
+  .hero .lede{font-size:clamp(17px,1.55vw,21px);max-width:29em}
+  .hero .ctas,.action-row{display:flex;gap:10px 12px;flex-wrap:wrap;align-items:center}
+  .sub-link{font-size:14px;font-weight:700;text-underline-offset:4px}
+  .profile-picker{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0;padding:0;border:0;min-width:0}
+  .profile-picker legend{padding:0;margin:0 0 6px;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+  .profile-picker input{position:absolute;width:1px;height:1px;opacity:0}
+  .profile-picker label{display:grid;place-items:center;min-width:76px;min-height:44px;padding:6px 16px;border:1px solid var(--line2);border-radius:7px;cursor:pointer;font-size:14px;font-weight:700}
+  .profile-picker input:checked+label{background:var(--silk);color:#fff;border-color:var(--silk)}
+  .profile-picker input:focus-visible+label{outline:2px solid var(--copper);outline-offset:3px}
+  .photo-preview{margin:0;border-radius:16px;overflow:hidden;background:#24211d;color:#fff8eb;box-shadow:0 18px 36px #26201616}
+  .photo-preview .car-photo{position:relative}
+  .photo-preview img{width:100%;aspect-ratio:1.75;object-fit:cover;object-position:center 48%}
+  .photo-preview .car-photo figcaption{position:absolute;bottom:14px;left:16px;max-width:calc(100% - 32px);font:500 11px/1.4 var(--mono);padding:6px 9px;border-radius:5px;color:#fff8eb;background:#231f1bf2}
+  .rpm-preview{padding:16px 20px 19px;display:grid;gap:11px}
+  .rpm-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;font-weight:700}
+  .rpm-top output{font:500 14px/1.2 var(--mono);flex:none;color:#fff8eb}
+  .rpm-preview input{width:100%;min-height:24px;margin:0;accent-color:#ffb147;cursor:pointer}
+  .rpm-preview input:focus-visible{outline-color:#ffb147}
+  .bar{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+  .bar i{height:9px;border-radius:2px;background:#50483c}
+  .decode{font:400 13px/1.55 var(--mono);color:var(--mute)}
   .decode b{color:var(--silk2);font-weight:500}
-  @media (max-width:900px){ .hero .wrap{grid-template-columns:1fr;min-height:0} .tach{position:static;text-align:left;margin-top:8px} }
-
-  /* ---------- ladder ---------- */
-  .ladder{border-bottom:1px solid var(--line);background:var(--bg2)}
-  .ladder .wrap{padding-top:28px;padding-bottom:28px}
-  .ladder ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-  .ladder li{background:var(--bg2);padding:18px 18px 16px;display:grid;gap:8px;align-content:start;text-decoration:none;position:relative}
-  .ladder li a{text-decoration:none;display:contents}
-  .ladder li .k{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--copper)}
-  .ladder li .t{font-family:var(--disp);font-weight:800;font-size:26px;text-transform:uppercase;line-height:.95}
-  .ladder li .p{font-size:14px;color:var(--mute)}
-  .ladder li .step{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--g),var(--a),var(--r))}
-  .ladder li:nth-child(1) .step{width:20%} .ladder li:nth-child(2) .step{width:40%} .ladder li:nth-child(3) .step{width:60%} .ladder li:nth-child(4) .step{width:80%} .ladder li:nth-child(5) .step{width:100%}
-  @media (max-width:900px){ .ladder ol{grid-template-columns:repeat(2,1fr)} .ladder li:last-child{grid-column:1/-1} }
+  .stage{position:relative;aspect-ratio:1.75;background:#26221e;border-radius:10px;overflow:hidden; margin-top:14px}
+  .stage canvas,.stage .fallback{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+  .stage canvas{touch-action:none}
+  .stage .fallback{object-fit:contain}
+  .stage .hint{position:absolute;left:14px;bottom:12px;color:#fff8eb;font:500 11px/1.4 var(--mono);pointer-events:none}
+  .entry-section{padding:clamp(30px,4.5vw,65px) 0;border-bottom:1px solid var(--line)}
+  .entry-head{margin-bottom:22px}
+  .entry-head h2{font-size:clamp(38px,4.6vw,62px)}
+  .entry-head p{margin-top:7px;color:var(--mute)}
+  .setup-grid,.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .setup-card,.project-group{padding:clamp(17px,3vw,30px);border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  .setup-card h3,.project-group h3{font-size:34px}
+  .setup-card p{color:var(--silk2);margin:9px 0 16px}
+  .setup-card .action-row{gap:8px 18px}
+  .firmware-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(18px,4vw,54px);align-items:start;background:#28241f;color:#fff8eb;border-radius:14px;padding:clamp(22px,4vw,48px)}
+  .firmware-panel h2{font-size:clamp(38px,4.6vw,62px)}
+  .firmware-panel p{color:#e1d5c5;margin:9px 0 18px}
+  .firmware-panel .btn.solid{background:#ffb147;color:#231f1b}
+  .firmware-panel .btn.solid:hover{background:#ffc778}
+  .firmware-panel .btn.ghost{color:#fff8eb;border-color:#b19e8a}
+  .firmware-panel .btn.ghost:hover{background:#43382d}
+  .firmware-panel :focus-visible{outline-color:#ffb147}
+  .firmware-panel ol{margin:3px 0 0;padding-left:1.45em;display:grid;gap:12px;color:#eee5d9}
+  .firmware-panel li{padding-left:3px}
+  .firmware-panel li::marker{color:#ffbd6c;font-family:var(--mono)}
+  .project-group ul{list-style:none;padding:0;margin:12px 0 0}
+  .project-group li{border-top:1px solid var(--line)}
+  .project-group a{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:11px 0;text-decoration:none;min-height:64px}
+  .project-group a:hover strong{text-decoration:underline;text-underline-offset:4px}
+  .project-group a small{display:block;color:var(--mute);font-size:13px}
+  .project-group a>span:last-child{color:var(--copper)}
+  @media (max-width:800px){
+    .nav .wrap{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding-top:8px}
+    .nav nav{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:6px;margin:0}
+    .nav nav a{font-size:13px;min-height:42px}
+    .nav .mark{min-height:38px}
+    .nav .mark i{width:30px;height:30px}
+    :is(section,main)[id]{scroll-margin-top:112px}
+    .hero .wrap,.firmware-panel{grid-template-columns:1fr}
+    .hero .copy{gap:17px}
+    .hero h1{font-size:clamp(61px,12vw,88px)}
+  }
+  @media (max-width:540px){
+    .setup-grid,.project-grid{grid-template-columns:1fr}
+    .hero .ctas .btn{flex:1 1 auto}
+    .photo-preview img{aspect-ratio:1.55}
+    .rpm-preview{padding:12px 15px}
+    .btn.sm{font-size:13px}
+  }
 
   /* ---------- sections ---------- */
-  section.block{padding:clamp(64px,9vw,120px) 0;border-bottom:1px solid var(--line)}
+  section.block{padding:clamp(46px,7vw,92px) 0;border-bottom:1px solid var(--line)}
   .head{display:grid;gap:18px;max-width:760px;margin-bottom:clamp(32px,4vw,56px)}
   .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
   .split.rev>*:first-child{order:2}
   @media (max-width:900px){ .split{grid-template-columns:1fr} .split.rev>*:first-child{order:0} }
-  .frame{position:relative;border:1px solid var(--line);background:var(--panel);padding:10px}
+  .frame{margin:0;border-radius:10px;position:relative;border:1px solid var(--line);background:var(--panel);padding:10px}
   .frame figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:12px 4px 2px;display:flex;justify-content:space-between;gap:12px}
   .frame img{width:100%}
   .product-photo{margin:0}
@@ -119,14 +165,15 @@
   .silk{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--silk);background:var(--panel2);border:1px solid var(--line);padding:10px 14px;display:inline-flex;gap:18px;flex-wrap:wrap}
   .silk span{color:var(--mute)}
   .price{font-family:var(--disp);font-weight:900;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+  .price.quote,.pricing .price.quote{font-size:26px;line-height:1.2}
   .price small{font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.14em;color:var(--mute);margin-left:8px;text-transform:uppercase}
   .buyrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px}
 
   /* board viewer */
-  .viewer{position:relative;aspect-ratio:4/3;background:radial-gradient(60% 60% at 50% 45%,#1a3a2a 0%,var(--panel) 70%);border:1px solid var(--line);overflow:hidden}
+  .viewer{position:relative;aspect-ratio:4/3;background:radial-gradient(60% 60% at 50% 45%,#46392f 0%,#28241f 80%);border:1px solid var(--line);overflow:hidden}
   .viewer canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none}
   .viewer img.fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8%}
-  .viewer .tag{position:absolute;left:14px;top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--silk2);background:rgba(8,17,12,.6);padding:6px 10px;border:1px solid var(--line)}
+  .viewer .tag{position:absolute;left:14px;top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#fff8eb;background:#211d19e8;padding:6px 10px;border:1px solid var(--line)}
   .viewer .hint{position:absolute;right:14px;bottom:12px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
   .viewer .loading{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
   .viewer .loading.off{display:none}
@@ -135,9 +182,9 @@
   .phones{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
   .phone{border:1px solid var(--line);background:#000;border-radius:18px;padding:8px;overflow:hidden}
   .phone img{border-radius:12px;width:100%}
-  .phone p{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:12px 6px 6px}
+  .phone p{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#fff8eb;padding:12px 6px 6px}
   @media (max-width:900px){ .phones{grid-template-columns:repeat(2,1fr)} }
-  .qr{display:flex;align-items:center;gap:12px;text-decoration:none;border:1px solid var(--line);background:#fff;padding:8px 14px 8px 8px;border-radius:4px;color:var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;line-height:1.5}
+  .qr{display:flex;align-items:center;gap:12px;text-decoration:none;border:1px solid var(--line);background:#fff;padding:8px 14px 8px 8px;border-radius:4px;color:var(--silk);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;line-height:1.5}
   .qr img{width:96px;height:96px;image-rendering:pixelated}
   .apply{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
   .apply div{background:var(--panel);padding:20px}
@@ -195,7 +242,6 @@
   .signup .step h3,.fitting .step h3{font-size:clamp(22px,2vw,28px)}
   .signup .step p,.fitting .step p{font-size:15px;color:var(--silk2);flex:1}
   .fitting .step b{color:var(--silk);font-weight:600}
-  .btn.red{background:#e8323c;color:#fff;justify-content:center} .btn.red:hover{background:#ff4d57}
   @media (max-width:760px){ .signup .steps,.fitting .steps{grid-template-columns:1fr} }
   .getplay{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;margin-top:22px}
   .getplay a{display:block;flex:none}
@@ -239,7 +285,7 @@
   .tm-lines .ln{fill:none;stroke:var(--silk);stroke-width:1.6;stroke-linejoin:round}
   .tm-lines circle{fill:var(--silk)}
   .tm li.on .tm-t b{color:var(--a)}
-  .tm li.on .tm-n,.tm-pin.on{background:var(--a);color:var(--ink)}
+  .tm li.on .tm-n,.tm-pin.on{background:var(--a);color:var(--silk)}
   .tm-lines .ln.on{stroke:var(--a);stroke-width:2.4}
   .tm-lines circle.on{fill:var(--a)}
   @media (max-width:900px){
@@ -261,6 +307,7 @@
   summary::-webkit-details-marker{display:none}
   summary::after{content:"+";font-family:var(--mono);color:var(--copper);font-weight:400}
   details[open] summary::after{content:"−"}
+  summary{min-height:44px;align-items:center}
   details p{color:var(--silk2);margin-top:12px;max-width:62em}
 
   /* footer */
@@ -274,47 +321,108 @@
 </head>
 <body>
 
+<a class="skip-link" href="#main-content">Skip to content</a>
 <header class="nav">
   <div class="wrap">
-    <a class="mark" href="#top"><i><b></b><b></b><b></b><b></b></i>RYAN RACING</a>
-    <nav>
-      <a href="#housing">Housing</a><a href="#light">Shift light</a><a href="#app">App</a><a href="#logger">Logger</a><a href="#bridge">Bridge</a><a href="#install">Install</a><a href="#f56">F56</a><a href="#pricing">Pricing</a>
+    <a class="mark" href="#top"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>RYAN RACING</a>
+    <nav aria-label="Main navigation">
+      <a href="#setups">Fitment</a><a href="#firmware">Firmware</a><a href="#app">Apps</a><a href="#projects">Projects</a>
     </nav>
-    <a class="btn solid sm" href="#pricing">Order</a>
+    <a class="btn solid sm" href="#pricing">Pricing &amp; orders</a>
   </div>
 </header>
 
-<section class="hero" id="top">
+<main id="main-content" tabindex="-1">
+<section class="hero" id="top" aria-labelledby="page-title">
   <div class="wrap">
     <div class="copy">
-      <p class="eyebrow">CAN bus shift light · MINI Cooper S R53 · 2002–06</p>
-      <h1>Eyes up.<br>The bar<br><em>tells you.</em></h1>
-      <p class="lede">Eight LEDs on the column shroud, dead centre in your sightline, fed by the engine's own CAN bus. No tach signal to run, no phone required. Two seconds after the RPM frames stop, it goes dark instead of lying.</p>
+      <p class="eyebrow">CAN bus · MINI R53 &amp; F56</p>
+      <h1 id="page-title">Shift light<br>for your MINI<em>.</em></h1>
+      <p class="lede">Eight LEDs put the shift point in your sightline. The light reads RPM from the car’s CAN bus and runs with your settings saved to the board.</p>
+      <fieldset class="profile-picker" id="profilePicker" hidden>
+        <legend>Preview a MINI</legend>
+        <input type="radio" name="mini-profile" id="previewR53" value="r53" checked><label for="previewR53">R53</label>
+        <input type="radio" name="mini-profile" id="previewF56" value="f56"><label for="previewF56">F56</label>
+      </fieldset>
       <div class="ctas">
-        <a class="btn solid" href="#pricing">Order the shift light</a>
-        <a class="btn ghost" href="#app">Get the free app</a>
+        <a class="btn solid" id="previewSetup" href="#setups">Find your setup <span aria-hidden="true">↓</span></a>
+        <a class="btn ghost" id="previewFlasher" href="https://mrblahhhh.github.io/flasher/#r53">Open R53 USB flasher <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="bar" id="mimic" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <p class="decode"><b>CAN 0x316</b> · bytes 2–3 · ÷ 6.4 · <b>100 frames/s</b><br>start <b>3500</b> · colour shift <b>6000</b> · redline <b>7100</b> · blink <b>200 ms</b></p>
     </div>
-    <div class="stage" id="stage">
-      <canvas id="hero3d"></canvas>
-      <img class="fallback" id="heroFallback" hidden alt="The 3D-printed housing, rendered" src="assets/installed.webp?v=3689cd9e">
-      <div class="tach"><div class="rpm" id="rpmOut">2600</div><div class="unit">RPM · simulated pull</div><div class="gear" id="gearOut">2ND</div></div>
-      <div class="hint">Drag to turn the housing · live from the STL</div>
+    <div class="photo-preview">
+      <figure class="car-photo" style="margin:0">
+        <img id="r53HeroPhoto" src="assets/installed.webp?v=3689cd9e" width="1600" height="1205" fetchpriority="high" alt="R53 shift light clipped directly below the tachometer in the red MINI interior">
+        <img id="f56HeroPhoto" src="assets/f56_installed.webp?v=3e2e9e22" width="1600" height="900" loading="lazy" alt="F56 shift light mounted along the left side of the tachometer bezel" hidden>
+        <figcaption id="photoCaption">R53 · Column shroud mount</figcaption>
+      </figure>
+      <div class="rpm-preview" id="rpmPreview" hidden>
+        <div class="rpm-top"><label for="rpmSlider">Preview LED response</label><output id="rpmOut" for="rpmSlider">6,250 RPM</output></div>
+        <div class="bar" id="mimic" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <input id="rpmSlider" type="range" min="2500" max="7100" step="10" value="6250">
+      </div>
     </div>
   </div>
 </section>
 
-<section class="ladder" aria-label="The range">
+<section class="entry-section" id="setups" aria-labelledby="setup-title">
   <div class="wrap">
-    <ol>
-      <li><a href="#housing"><span class="k">Print it</span><span class="t">Housing</span><span class="p">The printed shroud on its own, for the open-source build.</span></a><span class="step"></span></li>
-      <li><a href="#light"><span class="k">Bolt it in</span><span class="t">Shift light</span><span class="p">Carrier board, module, strip and housing, assembled and tested.</span></a><span class="step"></span></li>
-      <li><a href="#app"><span class="k">Free</span><span class="t">Companion app</span><span class="p">Android and iPhone. Thresholds, colours, a live CAN monitor.</span></a><span class="step"></span></li>
-      <li><a href="#logger"><span class="k">Want more</span><span class="t">Logger · Flasher</span><span class="p">Log, analyse and flash the EMS2000. Three Play unlocks. Runs on a K+DCAN cable; runs better on the bridge.</span></a><span class="step"></span></li>
-      <li><a href="#bridge"><span class="k">Top of the range</span><span class="t">K-line + CAN bridge</span><span class="p">Reads the ECU, watches the bus, runs the light. One board, five wires.</span></a><span class="step"></span></li>
-    </ol>
+    <div class="entry-head"><h2 id="setup-title">Find your setup</h2><p>Choose the mount and wiring for your MINI.</p></div>
+    <div class="setup-grid">
+      <article class="setup-card">
+        <h3>MINI R53</h3>
+        <p>2002–2006 Cooper S. The housing clips under the tachometer and moves with the steering column.</p>
+        <div class="action-row"><a class="btn ghost" href="#housing">R53 housing</a><a class="sub-link" href="#light">Assembled shift light</a><a class="sub-link" href="#install">R53 wiring</a><a class="sub-link" href="#bridge">K-line + CAN bridge</a></div>
+      </article>
+      <article class="setup-card">
+        <h3>MINI F56</h3>
+        <p>The housing tapes to the left of the tachometer. The shift light reads engine RPM from PT-CAN.</p>
+        <div class="action-row"><a class="btn ghost" href="#f56">F56 fitment &amp; wiring</a><a class="sub-link" href="https://mrblahhhh.github.io/car/tech/2026/10/15/f5x-code.html">F5X Code <span aria-hidden="true">↗</span></a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="entry-section" id="firmware" aria-labelledby="firmware-title">
+  <div class="wrap">
+    <div class="firmware-panel">
+      <div>
+        <h2 id="firmware-title">Update board firmware</h2>
+        <p>The USB flasher updates supported ESP32 shift lights, bridges and dash displays. For vehicle tools, use <a href="#logger">R53 Logger Flasher</a> or <a href="https://mrblahhhh.github.io/car/tech/2026/10/15/f5x-code.html">F5X Code</a>.</p>
+        <div class="action-row">
+          <a class="btn solid" href="https://mrblahhhh.github.io/flasher/#r53">R53 USB flasher <span aria-hidden="true">↗</span></a>
+          <a class="btn ghost" href="https://mrblahhhh.github.io/flasher/#shiftlight/f56">F56 USB flasher <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <ol>
+        <li>Disconnect the board from vehicle power and plug it into a computer with a USB data cable.</li>
+        <li>Open the flasher in desktop Chrome or Edge. Select Connect and confirm the detected board.</li>
+        <li>Choose Update to keep saved settings. After the board restarts, open the <a href="#app">companion app</a> to reconnect.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="entry-section" id="projects" aria-labelledby="projects-title">
+  <div class="wrap">
+    <div class="entry-head"><h2 id="projects-title">More MINI projects</h2></div>
+    <div class="project-grid">
+      <div class="project-group">
+        <h3>R53</h3>
+        <ul>
+          <li><a href="#logger"><span><strong>R53 Logger Flasher</strong><small>EMS2000 diagnostics, logging and calibration tools</small></span><span aria-hidden="true">↓</span></a></li>
+          <li><a href="https://mrblahhhh.github.io/car/tech/2026/11/17/r53-bridge-dash-screen.html"><span><strong>R53 bridge and dash display</strong><small>Vehicle data on a dedicated screen</small></span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://mrblahhhh.github.io/car/tech/2026/07/11/r53-track-airbox.html"><span><strong>R53 track airbox</strong><small>Cold-air snorkel and intake development</small></span><span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <div class="project-group">
+        <h3>F56</h3>
+        <ul>
+          <li><a href="https://mrblahhhh.github.io/car/tech/2026/10/15/f5x-code.html"><span><strong>F5X Code</strong><small>Diagnostics, logging, coding and vehicle flashing release details</small></span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://mrblahhhh.github.io/car/tech/2026/10/23/methanol-injection-controller.html"><span><strong>Methanol injection controller</strong><small>PT-CAN controller with a shift light output</small></span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://mrblahhhh.github.io/car/tech/2026/11/10/f56-cold-air-intake-cfd.html"><span><strong>F56 cold-air intake</strong><small>Intake design and CFD results</small></span><span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -322,14 +430,13 @@
 <section class="block" id="housing">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">01 · The housing</p>
-      <h2>Clips to the column shroud. Moves with the wheel.</h2>
+      <h2>R53 shift light housing</h2>
       <p class="lede">Directly under the tach pod, so the flashing bar and the needle land in the same glance. The shroud shades the LEDs enough to kill windscreen reflections, and because it rides on the column, the wheel rim never blocks it.</p>
     </div>
     <div class="split">
       <figure class="frame">
-        <img src="assets/installed.webp?v=3689cd9e" alt="The printed housing clipped to the column shroud, directly below the tach pod, in a red R53 interior">
-        <figcaption><span>Installed · under the tach pod</span><span>R53 · column shroud</span></figcaption>
+        <img loading="lazy" src="assets/installed.webp?v=3689cd9e" alt="The printed housing clipped to the column shroud, directly below the tach pod, in a red R53 interior">
+        <figcaption><span>Installed under the tachometer</span><span>R53</span></figcaption>
       </figure>
       <div>
         <dl class="spec">
@@ -345,12 +452,21 @@
           <li><b>Print it yourself</b> from the STL on Cults3D. Same file we print from.</li>
         </ul>
         <div class="buyrow">
-          <span class="price">$19<small>housing only</small></span>
-          <a class="btn solid" href="#pricing">Add to order</a>
+          <span class="price quote">Housing price on request</span>
+          <a class="btn solid" href="#pricing">See prices and order</a>
           <a class="btn ghost" href="https://cults3d.com/en/3d-model/various/r53-shift-light-housing" target="_blank" rel="noopener">STL on Cults3D</a>
         </div>
       </div>
     </div>
+    <details id="housingModel" style="margin-top:28px">
+      <summary>View the R53 housing in 3D</summary>
+      <div class="stage" id="stage">
+        <canvas id="hero3d" aria-label="Rotatable model of the R53 shift light housing"></canvas>
+        <img class="fallback" id="heroFallback" src="assets/installed.webp?v=3689cd9e" loading="lazy" alt="Installed R53 housing" hidden>
+        <span class="hint">Drag to rotate the housing</span>
+      </div>
+      <p><a href="https://cults3d.com/en/3d-model/various/r53-shift-light-housing">Get the housing STL on Cults3D</a></p>
+    </details>
   </div>
 </section>
 
@@ -358,13 +474,12 @@
 <section class="block" id="light">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">02 · The shift light, assembled</p>
-      <h2>One board instead of a knot of jumper wires.</h2>
+      <h2>Assembled shift light</h2>
       <p class="lede">The carrier replaces a dev board, a CAN breakout, a USB buck module and the harness between them, every joint of which is a thing that vibrates loose in a car. Twelve volts in on a screw terminal; the strip and the bus on two more.</p>
     </div>
     <div class="split">
       <figure class="frame product-photo">
-        <img src="assets/sl_photo.webp?v=e99f9ae8" width="602" height="585" alt="The assembled red Rev C CAN shift light board with its ESP32-C3, buck module and screw terminals">
+        <img loading="lazy" src="assets/sl_photo.webp?v=e99f9ae8" width="602" height="585" alt="The assembled red Rev C CAN shift light board with its ESP32-C3, buck module and screw terminals">
         <figcaption><span>CAN · assembled board</span><span>Rev C</span></figcaption>
       </figure>
       <div>
@@ -382,22 +497,22 @@
         <div class="rule"></div>
         <div class="buyrow">
           <span class="price">$125<small>light + housing · tested</small></span>
-          <a class="btn solid" href="#pricing">Add to order</a>
+          <a class="btn solid" href="#pricing">See prices and order</a>
         </div>
       </div>
     </div>
     <div class="gallery" style="margin-top:36px">
-      <figure class="frame"><img class="contain" src="assets/sl_top.webp?v=d6324167" alt="Color CAD top view of the Rev C CAN shift light carrier"><figcaption><span>CAN · CAD top view</span><span>Rev C</span></figcaption></figure>
+      <figure class="frame"><img loading="lazy" class="contain" src="assets/sl_top.webp?v=d6324167" alt="Color CAD top view of the Rev C CAN shift light carrier"><figcaption><span>CAN · CAD top view</span><span>Rev C</span></figcaption></figure>
       <figure class="frame">
         <div class="viewer" id="boardViewer">
           <canvas id="board3d" aria-label="Interactive 3D model of the Rev C CAN shift light carrier"></canvas>
-          <img class="fallback contain" id="boardFallback" hidden alt="Color CAD view of the Rev C CAN shift light carrier" src="assets/sl_iso.webp?v=d37fccdf">
+          <img loading="lazy" class="fallback contain" id="boardFallback" hidden alt="Color CAD view of the Rev C CAN shift light carrier" src="assets/sl_iso.webp?v=d37fccdf">
           <span class="hint">Drag to turn · scroll to zoom</span>
           <div class="loading" id="boardLoading">Loading the board from KiCad…</div>
         </div>
         <figcaption><span>CAN · interactive 3D</span><span>Rev C</span></figcaption>
       </figure>
-      <figure class="frame"><img src="assets/wirerun.webp?v=b14df516" alt="Running the wire up the A-pillar behind the trim, with the dash side panel off"><figcaption><span>Install · the wire run</span><span>A-pillar</span></figcaption></figure>
+      <figure class="frame"><img loading="lazy" src="assets/wirerun.webp?v=b14df516" alt="Running the wire up the A-pillar behind the trim, with the dash side panel off"><figcaption><span>Install · the wire run</span><span>A-pillar</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -406,30 +521,29 @@
 <section class="block" id="app">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">03 · The companion app · free</p>
-      <h2>Set the redline while watching the redline.</h2>
+      <h2>Shift Light companion app</h2>
       <p class="lede">The strip along the top of the screen is the real one, mirrored at 10 Hz from live RPM. Drag the redline down to 6,800 and the bar fills sooner, right there, before you have moved the car. Nothing on the Bluetooth side sits between the CAN bus and the LEDs.</p>
     </div>
     <div class="phones">
-      <div class="phone"><img src="assets/app_thr.webp?v=e888f3c4" alt="Shift light screen: 5300 rpm, the mimic bar, and sliders for LEDs start, colour shift, redline and blink"><p>Thresholds · live mimic</p></div>
-      <div class="phone"><img src="assets/app_strip.webp?v=b85f12b3" alt="Strip settings: colours, brightness, LED count and fill direction"><p>Colours · fill · brightness</p></div>
-      <div class="phone"><img src="assets/app_graph.webp?v=931db021" alt="Graph screen plotting RPM off the bus over time"><p>Graph · RPM off the bus</p></div>
-      <div class="phone"><img src="assets/app_can.webp?v=b92a3192" alt="CAN bus monitor listing every id with its rate and latest bytes"><p>CAN monitor · every id</p></div>
+      <div class="phone"><img loading="lazy" src="assets/app_thr.webp?v=e888f3c4" alt="Shift light screen: 5300 rpm, the mimic bar, and sliders for LEDs start, colour shift, redline and blink"><p>Thresholds · live mimic</p></div>
+      <div class="phone"><img loading="lazy" src="assets/app_strip.webp?v=b85f12b3" alt="Strip settings: colours, brightness, LED count and fill direction"><p>Colours · fill · brightness</p></div>
+      <div class="phone"><img loading="lazy" src="assets/app_graph.webp?v=931db021" alt="Graph screen plotting RPM off the bus over time"><p>Graph · RPM off the bus</p></div>
+      <div class="phone"><img loading="lazy" src="assets/app_can.webp?v=b92a3192" alt="CAN bus monitor listing every id with its rate and latest bytes"><p>CAN monitor · every id</p></div>
     </div>
     <div class="apply">
       <div><div class="k">Apply</div><p>Writes to RAM. The strip changes now; the change is gone at the next power cycle. Dragging a slider does not burn a flash write per frame.</p></div>
       <div><div class="k">Save</div><p>Commits what the board is running to flash. The board reports when the two differ, including first boot on a blank board, so your first edit is never lost.</p></div>
     </div>
     <div class="buyrow" style="margin-top:28px;align-items:stretch">
-      <a class="qr" href="https://mrblahhhh.github.io/car/tech/2026/07/11/r53-esp32-shift-light.html#getting-the-app" target="_blank" rel="noopener" aria-label="Scan to get the Android app"><img src="assets/app_qr.png?v=a1d9a08f" alt="QR code for the Android APK" width="96" height="96"><span>Scan for<br>the APK</span></a>
+      <a class="qr" href="https://mrblahhhh.github.io/car/tech/2026/07/11/r53-esp32-shift-light.html#getting-the-app" target="_blank" rel="noopener" aria-label="Scan to get the Android app"><img loading="lazy" src="assets/app_qr.png?v=a1d9a08f" alt="QR code for the Android APK" width="96" height="96"><span>Scan for<br>the APK</span></a>
       <div style="display:grid;gap:10px;align-content:center">
         <div class="ctas"><a class="btn solid" href="https://mrblahhhh.github.io/car/tech/2026/07/11/r53-esp32-shift-light.html#getting-the-app" target="_blank" rel="noopener">Android · get the APK</a>
-        <a class="btn ghost" href="https://logs.geekopolis.com/shiftlight/?v=20261007" target="_blank" rel="noopener">iPhone · open in Bluefy</a></div>
+        <a class="btn ghost" href="https://logs.geekopolis.com/shiftlight/" target="_blank" rel="noopener">Open web app in Bluefy</a></div>
         <span class="decode">Version 1.12 · Android 8.0 or newer · about 1.3 MB · one permission (Nearby devices). It goes online only to fetch a firmware update you ask for.</span>
       </div>
     </div>
-    <p class="note">iPhone: Safari has never shipped Web Bluetooth, so the app runs in <b>Bluefy</b>, a free browser that bridges it. Same board, same screens, nothing to install from the App Store.</p>
-    <div class="ctas" style="margin-top:22px"><a class="btn ghost" href="https://mrblahhhh.github.io/flasher/#r53" target="_blank" rel="noopener">Update the firmware · web flasher</a></div>
+    <p class="note">iPhone: Safari has never shipped Web Bluetooth, so the app runs in <b>Bluefy</b>, a free browser that bridges it. Install <a href="https://apps.apple.com/us/app/bluefy-web-ble-browser/id1492822055">Bluefy from the App Store</a> and open the Shift Light web app inside it.</p>
+    <div class="ctas" style="margin-top:22px"><a class="btn ghost" href="#firmware">Board firmware and USB instructions</a></div>
     <p class="note">The shift light updates from the Android app over Bluetooth: it finds the newest signed build for your board and sends it across, and the board keeps the settings you saved. A board older than build 5 needs one USB update first. The browser flasher does the rest: plug the board into a computer over USB-C and open it in Chrome or Edge. It reads which board is on the port and checks every download before it writes. That's how the K-line + CAN bridge updates, and how iPhone owners update either board.</p>
   </div>
 </section>
@@ -438,15 +552,14 @@
 <section class="block" id="logger">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">04 · For those who want more · R53 Logger · Flasher</p>
-      <h2>Log it. Read the surface. Flash it.</h2>
+      <h2>R53 Logger Flasher</h2>
       <p class="lede">An Android app that pulls engine telemetry straight from ECU RAM over K-line, fuses it with wideband AFR from the bridge into one time-aligned log, and then writes the calibration changes you decide on back to the EMS2000. Three one-time unlocks on Google Play: the app, the tune options, and the factory software.</p>
     </div>
     <div class="phones">
-      <div class="phone"><img src="assets/log_afr3d.webp?v=87492456" alt="AFR 3D surface over RPM and load, with the current sample marked"><p>AFR surface · rpm × load</p></div>
-      <div class="phone"><img src="assets/log_live.webp?v=b5c3f9c8" alt="Live line graph of a pull: RPM, throttle, knock energy, spark advance, trims and AFR"><p>Live graph · a pull</p></div>
-      <div class="phone"><img src="assets/log_flash.webp?v=3c66a083" alt="Flash options screen with pedal map and fan toggles"><p>Flash options · pedal · fan</p></div>
-      <div class="phone"><img src="assets/log_garage.webp?v=f380a70d" alt="Garage screen choosing which car a log belongs to"><p>Garage · per-car bins and logs</p></div>
+      <div class="phone"><img loading="lazy" src="assets/log_afr3d.webp?v=87492456" alt="AFR 3D surface over RPM and load, with the current sample marked"><p>AFR surface · rpm × load</p></div>
+      <div class="phone"><img loading="lazy" src="assets/log_live.webp?v=b5c3f9c8" alt="Live line graph of a pull: RPM, throttle, knock energy, spark advance, trims and AFR"><p>Live graph · a pull</p></div>
+      <div class="phone"><img loading="lazy" src="assets/log_flash.webp?v=3c66a083" alt="Flash options screen with pedal map and fan toggles"><p>Flash options · pedal · fan</p></div>
+      <div class="phone"><img loading="lazy" src="assets/log_garage.webp?v=f380a70d" alt="Garage screen choosing which car a log belongs to"><p>Garage · per-car bins and logs</p></div>
     </div>
     <div class="tiers">
       <div><div class="k">Unlock 1 · the base · $25</div><div class="t">App</div><p>Logging, diagnostics and the 512 KB ECU backup read. Live graph, DTCs with cause and fix, autolog on wide-open throttle, AFR surface, fuel, trims and knock maps, CSV and Datazap export.</p></div>
@@ -464,7 +577,7 @@
     <!-- Public on Google Play as "R53 Logger Flasher" since 2026-11-15 (Matt); the closed-testing
          group and opt-in steps are gone. Free to install, the three unlocks are in-app purchases. -->
     <div class="getplay" id="logger-get">
-      <a href="https://play.google.com/store/apps/details?id=com.geekopolis.r53logger" target="_blank" rel="noopener"><img src="assets/play_badge.webp?v=5fe92567" width="564" height="168" alt="Get it on Google Play"></a>
+      <a href="https://play.google.com/store/apps/details?id=com.geekopolis.r53logger" target="_blank" rel="noopener"><img loading="lazy" src="assets/play_badge.webp?v=5fe92567" width="564" height="168" alt="Get it on Google Play"></a>
       <p class="decode"><b>R53 Logger Flasher</b> on Google Play. Free to install; the three unlocks are in-app purchases.</p>
     </div>
     <p class="note">Off-road and competition use. An ECU flash can brick a car; the app backs up the stock BIN first and refuses to write on a shared wire. <b>R53 Coding</b>, the module-coding companion, is a separate app with its own unlock.</p>
@@ -475,8 +588,7 @@
 <section class="block" id="bridge">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">05 · Top of the range · K-line + CAN bridge</p>
-      <h2>The shift light grew a second job. Then a third.</h2>
+      <h2>R53 K-line + CAN bridge</h2>
       <p class="lede">One board in the footwell that reads the Siemens EMS2000 over K-line, listens to the CAN bus, and drives the shift light. It taps the K-line behind the OBD2 socket and the CAN pair behind the dash, and ships raw ECU blocks to your phone over Bluetooth, where the logger does the decoding. It is the best input the logger can have: wideband, CAN channels and the shift light, all in the same time-aligned log.</p>
     </div>
     <div class="split rev">
@@ -490,14 +602,14 @@
         <div class="rule"></div>
         <p class="decode">Five wires to the car and three to the light, all under screw clamps. <a href="#install">How it goes in</a>.</p>
         <div class="buyrow" style="margin-top:22px">
-          <span class="price">$189<small>bridge</small></span>
-          <a class="btn solid" href="#pricing">Add to order</a>
+          <span class="price quote">Bridge price on request</span>
+          <a class="btn solid" href="#pricing">See prices and order</a>
           <a class="btn ghost" href="https://mrblahhhh.github.io/car/tech/2026/08/27/r53-kline-canbus-bridge-hardware.html" target="_blank" rel="noopener">The hardware write-up</a>
         </div>
       </div>
       <div style="display:grid;gap:18px">
         <figure class="frame product-photo">
-          <img class="rotate-half-turn" src="assets/bridge_photo.webp?v=3c7ecba7" width="907" height="815" alt="The red Rev C K-line and CAN board with its XIAO ESP32-S3 installed, partially assembled">
+          <img loading="lazy" class="rotate-half-turn" src="assets/bridge_photo.webp?v=3c7ecba7" width="907" height="815" alt="The red Rev C K-line and CAN board with its XIAO ESP32-S3 installed, partially assembled">
           <figcaption><span>K-line + CAN · board photo</span><span>Rev C</span></figcaption>
           <p class="photo-note">Partially assembled board shown. Buck module, microSD socket and terminals still to be fitted.</p>
         </figure>      </div>
@@ -513,8 +625,7 @@
 <section class="block" id="install">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">06 · Fitting the bridge · Rev C</p>
-      <h2>Five wires in. Three out to the light.</h2>
+      <h2>R53 installation and wiring</h2>
       <p class="lede">Power, ground and the CAN pair come from behind the access panel on the left end of the dash, on Posi-Taps like the shift light's. The K-line comes off the back of the OBD2 socket. Nothing gets cut, and the car goes back to standard whenever you like.</p>
     </div>
     <!-- Pin positions are percentages of the bridge_term crop (pack.py PREP), measured on the
@@ -655,8 +766,7 @@
 <section class="block" id="f56">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">07 · Also for the MINI F55 / F56 / F57</p>
-      <h2>Same eight LEDs. Right on the tach.</h2>
+      <h2>F56 shift light</h2>
       <p class="lede">The third-generation MINI carries its cluster on the steering column, so the bar goes on the cluster itself: up the left edge of the tach, with both ends sweeping into the bezel. Needle and bar in one glance, and the wheel rim never gets between you and either.</p>
     </div>
     <div class="split">
@@ -682,7 +792,7 @@
         <div class="rule"></div>
         <div class="buyrow">
           <span class="price">$125<small>light + F56 housing · tested</small></span>
-          <span class="price">$19<small>housing only</small></span>
+          <span class="price quote">Housing price on request</span>
           <a class="btn solid" href="mailto:ryan3ddesigns@gmail.com?subject=Order%3A%20F56%20shift%20light">Email to order</a>
         </div>
       </div>
@@ -708,6 +818,10 @@
         </div>
       </div>
     </div>
+    <div class="action-row" style="margin-top:22px">
+      <a class="btn ghost" href="https://mrblahhhh.github.io/flasher/#shiftlight/f56">Open F56 USB flasher</a>
+      <a class="sub-link" href="#app">Set up the companion app</a>
+    </div>
     <p class="note">Running our <a href="https://mrblahhhh.github.io/car/tech/2026/10/23/methanol-injection-controller.html" target="_blank" rel="noopener">methanol controller</a> on the F56? It already reads 0x0A5 on PT-CAN and has its own shift light output, which is how the bar in our car runs. It drives this housing too.</p>
   </div>
 </section>
@@ -716,15 +830,14 @@
 <section class="block" id="pricing">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Order</p>
-      <h2>Start where you are.</h2>
+      <h2>Pricing and orders</h2>
       <p class="lede">The housing fits the assembled light. The logger runs on a K+DCAN cable and runs best on the bridge, which includes the light. The bridge is the top of the range.</p>
     </div>
     <div class="pricing">
       <article>
         <div class="k">Print it</div><div class="t">Housing</div>
         <ul><li class="base">Printed shroud, matte black</li><li class="base">Fits the 8-LED stick, 6.64 mm pitch</li></ul>
-        <div class="price">$19</div>
+        <div class="price quote">Price on request</div>
         <a class="btn ghost" href="mailto:ryan3ddesigns@gmail.com?subject=Order%3A%20R53%20shift%20light%20housing">Email to order</a>
       </article>
       <article>
@@ -749,11 +862,11 @@
       <article class="hot">
         <div class="k">Top of the range</div><div class="t">Bridge</div>
         <ul><li class="base">Shift light</li><li>K-line transceiver</li><li>CAN listen-only</li><li>Taps in behind the dash, no cutting</li><li>The logger's best input</li></ul>
-        <div class="price">$189</div>
+        <div class="price quote">Price on request</div>
         <a class="btn solid" href="mailto:ryan3ddesigns@gmail.com?subject=Order%3A%20R53%20K-line%20%2B%20CAN%20bridge">Email to order</a>
       </article>
     </div>
-    <p class="note">To order, email <b>ryan3ddesigns@gmail.com</b> with the item in the subject; the buttons above fill it in. Shift light $125, R53 or F56, and the three logger unlocks ($25 app, $50 flash, $50 factory software) are confirmed. Housing and bridge prices are placeholders. Shipping and lead time to be confirmed.</p>
+    <p class="note">To order, email <b>ryan3ddesigns@gmail.com</b> with the item in the subject; the buttons above fill it in. Shift light $125, R53 or F56, and the three logger unlocks ($25 app, $50 flash, $50 factory software) are confirmed. Ask for housing and bridge prices, shipping and lead time.</p>
   </div>
 </section>
 
@@ -761,8 +874,7 @@
 <section class="block">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Fitment</p>
-      <h2>Built on one car. Ours.</h2>
+      <h2>Compatibility and questions</h2>
     </div>
     <div class="fit">
       <div><div class="n">2002–06</div><p>First-generation MINI Cooper S, chassis R53, the supercharged one. Siemens EMS2000 ECU.</p></div>
@@ -773,12 +885,14 @@
       <details><summary>Does the light work without the phone?</summary><p>Yes. The strip runs from CAN with no phone and no app. The app only configures and observes. Thresholds saved to the board survive power-off.</p></details>
       <details><summary>Will it upset the car's CAN bus?</summary><p>No. The node is configured listen-only and never drives a dominant bit, so it cannot acknowledge or disturb the bus. The 120 Ω termination jumper ships open because a vehicle bus is already terminated at both ends.</p></details>
       <details><summary>Why is the iPhone app a web page?</summary><p>Because Safari has never had Web Bluetooth and every iOS browser has to use Safari's engine. Bluefy bridges it. The web app is the same three screens as Android and is free.</p></details>
-      <details><summary>Is the flashing safe?</summary><p>It is a flash tool for a twenty-year-old ECU, so treat it that way. The app reads and backs up the stock BIN before any write, recomputes the checksum, and refuses to write if anything else is on the K-line. Off-road and competition use only.</p></details>
+      <details><summary>How does R53 ECU flashing work?</summary><p>It is a flash tool for a twenty-year-old ECU, so treat it that way. The app reads and backs up the stock BIN before any write, recomputes the checksum, and refuses to write if anything else is on the K-line. Off-road and competition use only.</p></details>
       <details><summary>Does it fit my F56?</summary><p>Yes, and the F55 and F57, which share the cluster. The F56 housing tapes to the left edge of the tach and the board reads RPM off PT-CAN. The <a href="#f56">F56 section</a> has the fit and the wiring.</p></details>
-      <details><summary>Not AWS Route 53?</summary><p>Not AWS Route 53. R53 is the chassis code.</p></details>
+
     </div>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="wrap">
@@ -789,7 +903,9 @@
     <div class="links">
       <a href="https://github.com/MrBlahhhh/esp32-shift-light-R53-mini" target="_blank" rel="noopener">Shift light</a>
       <a href="https://mrblahhhh.github.io/car/tech/2026/08/27/r53-kline-canbus-bridge-hardware.html" target="_blank" rel="noopener">Bridge</a>
-      <a href="https://mrblahhhh.github.io/" target="_blank" rel="noopener">Blog</a>
+      <a href="#firmware">Firmware</a>
+      <a href="#projects">MINI projects</a>
+      <a href="https://mrblahhhh.github.io/">Blog</a>
       <a href="https://mrblahhhh.github.io/r53-esp32/privacy.html" target="_blank" rel="noopener">Privacy</a>
     </div>
   </div>
@@ -816,55 +932,58 @@
     else new THREE.GLTFLoader().load(ASSETS.glb, cb, undefined, err);
   }
 
-  /* ---------- the firmware's bar logic (shiftlightRender in shiftlight.cpp), mirrored ----------
-     Mirrored strip: a "slot" is a pair lit from both ends inward, so 8 LEDs are 4 slots.
-     level = 1 + (rpm - start) * (slots - 1) / (redline - start), capped at slots.
-     Colour is colorLow flat below rpmMid, then a blend colorMid -> colorHigh up to redline.
-     Above rpmBlink every LED shows colorBlink, toggling every half period off the clock. */
-  const CFG = { start:3500, mid:6000, red:7100, blink:7100, period:200, n:8 };
-  // settingsDefaults(): low and mid are the same green, high and blink the same red
-  const LOW=[0,255,0], MID=[0,255,0], HIGH=[255,0,0], BLINK=[255,0,0];
-  function mix(a,b,k){ return [a[0]+(b[0]-a[0])*k, a[1]+(b[1]-a[1])*k, a[2]+(b[2]-a[2])*k]; }
-  function hex(c){ return '#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join(''); }
-  function barState(rpm, t){
-    const n = CFG.n, slots = n >> 1, cells = new Array(n).fill(null);
-    if (rpm < CFG.start) return cells;
-    let col, level;
-    if (rpm >= CFG.blink){
-      const on = (Math.floor(t / (CFG.period/2)) & 1) === 0;
-      if (!on) return cells;
-      col = BLINK; level = slots;
-    } else {
-      level = Math.min(slots, 1 + Math.floor((rpm - CFG.start) * (slots - 1) / (CFG.red - CFG.start)));
-      col = rpm < CFG.mid ? LOW : mix(MID, HIGH, Math.min(1, (rpm - CFG.mid) / (CFG.red - CFG.mid)));
-    }
-    for (let i=0;i<level;i++){ cells[i] = col; cells[n-1-i] = col; }
+  // Show redline steadily in the preview. The physical firmware blinks at redline.
+  const profiles = {
+    r53: {start:3500, mid:6000, red:7100, rpm:6250, caption:'R53 · Column shroud mount', url:'#housing', action:'View R53 setup'},
+    f56: {start:4000, mid:5500, red:6500, rpm:5780, caption:'F56 · Tachometer bezel mount', url:'#f56', action:'View F56 setup'}
+  };
+  const slider = document.getElementById('rpmSlider');
+  const output = document.getElementById('rpmOut');
+  const picker = document.getElementById('profilePicker');
+  const mimic = Array.from(document.querySelectorAll('#mimic i'));
+  const caption = document.getElementById('photoCaption');
+  const setup = document.getElementById('previewSetup');
+  const flasher = document.getElementById('previewFlasher');
+  const rgb = new Intl.NumberFormat();
+  let activeProfile = profiles.r53;
+  function barState(rpm, profile) {
+    const cells = new Array(8).fill(null);
+    if (rpm < profile.start) return cells;
+    const level = Math.min(4, 1 + Math.floor((rpm - profile.start) * 3 / (profile.red - profile.start)));
+    const mix = Math.max(0, Math.min(1, (rpm - profile.mid) / (profile.red - profile.mid)));
+    const colour = [Math.round(255 * mix), Math.round(255 * (1 - mix)), 0];
+    for (let i = 0; i < level; i++) cells[i] = cells[7 - i] = colour;
     return cells;
   }
-
-  /* ---------- a simulated pull through the gears ---------- */
-  const PULLS = [ {g:'2ND',from:2600,to:7100,ms:3000}, {g:'3RD',from:4400,to:7100,ms:2700}, {g:'4TH',from:4900,to:7100,ms:2500}, {g:'5TH',from:5200,to:7100,ms:2600} ];
-  const sim = { i:0, t0:performance.now(), rpm:2600, gear:'2ND' };
-  function simTick(now){
-    if (reduced){ sim.rpm = 6400; sim.gear='3RD'; return; }
-    const p = PULLS[sim.i]; const el = now - sim.t0;
-    const HOLD=520, DROP=260;
-    if (el < p.ms){ const k=el/p.ms; const e = 1-Math.pow(1-k,1.6); sim.rpm = p.from + (p.to-p.from)*e; sim.gear=p.g; }
-    else if (el < p.ms+HOLD){ sim.rpm = 7100 + 60*Math.sin(el/40); }
-    else if (el < p.ms+HOLD+DROP){ const n = PULLS[(sim.i+1)%PULLS.length]; const k=(el-p.ms-HOLD)/DROP; sim.rpm = 7100 + (n.from-7100)*k; }
-    else { sim.i=(sim.i+1)%PULLS.length; sim.t0=now; }
+  function showRpm() {
+    const rpm = Number(slider.value);
+    const value = rgb.format(rpm) + ' RPM';
+    output.textContent = value;
+    slider.setAttribute('aria-valuetext', value);
+    barState(rpm, activeProfile).forEach((colour, index) => {
+      const led = mimic[index];
+      led.style.backgroundColor = colour ? 'rgb(' + colour.join(',') + ')' : '';
+      led.style.boxShadow = colour ? '0 0 10px rgba(' + colour.join(',') + ',.35)' : '';
+    });
   }
-
-  /* ---------- DOM mimic + tach ---------- */
-  const mimic = Array.from(document.querySelectorAll('#mimic i'));
-  const rpmOut = document.getElementById('rpmOut'), gearOut = document.getElementById('gearOut');
-  let lastShown = -1;
-  function paintDom(cells){
-    cells.forEach((c,i)=>{ const el=mimic[i]; if(c){ const h=hex(c); el.style.background=h; el.style.boxShadow='0 0 10px '+h+'88'; } else { el.style.background='#1c2b23'; el.style.boxShadow='none'; } });
-    const shown = Math.round(sim.rpm/10)*10;
-    if (shown !== lastShown){ rpmOut.textContent = String(shown); lastShown = shown; }
-    gearOut.textContent = sim.gear;
+  function selectProfile(key) {
+    activeProfile = profiles[key];
+    document.getElementById('r53HeroPhoto').hidden = key !== 'r53';
+    document.getElementById('f56HeroPhoto').hidden = key !== 'f56';
+    caption.textContent = activeProfile.caption;
+    setup.href = activeProfile.url;
+    setup.firstChild.nodeValue = activeProfile.action + ' ';
+    flasher.hash = key === 'f56' ? 'shiftlight/f56' : 'r53';
+    flasher.firstChild.nodeValue = 'Open ' + key.toUpperCase() + ' USB flasher ';
+    slider.max = activeProfile.red;
+    slider.value = activeProfile.rpm;
+    showRpm();
   }
+  slider.addEventListener('input', showRpm);
+  picker.addEventListener('change', (event) => selectProfile(event.target.value));
+  picker.hidden = false;
+  document.getElementById('rpmPreview').hidden = false;
+  selectProfile(picker.querySelector(':checked').value);
 
   function b64buf(id){
     const s = document.getElementById(id).textContent.trim();
@@ -878,12 +997,7 @@
     g.fillStyle=r; g.fillRect(0,0,128,128); const t=new THREE.CanvasTexture(c); return t;
   }
 
-  /* ---------- one clock for the bar: DOM mimic and 3D both read cellsNow ---------- */
-  let cellsNow = barState(sim.rpm, 0);
-  (function simLoop(now){ simTick(now); cellsNow = barState(sim.rpm, now); paintDom(cellsNow); requestAnimationFrame(simLoop); })(performance.now());
-
-  /* ---------- hero: the STL with live LEDs inside it ---------- */
-  let heroOk = false;
+  /* ---------- optional R53 model ---------- */
   const leds = [], glows = [];
   function heroFallback(why){
     const stage = document.getElementById('stage');
@@ -895,9 +1009,9 @@
     // the first WebGL context on a cold GPU process can fail once; try twice before giving up
     for (let i=0;i<2;i++){ try { return new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, powerPreference:'high-performance'}); } catch(e){ if (i) throw e; } }
   }
-  (function hero(){
+  function startHousing(){
     const canvas = document.getElementById('hero3d'); const stage = document.getElementById('stage');
-    if (typeof THREE === 'undefined' || !THREE.STLLoader){ heroFallback('three or STLLoader missing'); return; }
+    if (typeof THREE === 'undefined' || !THREE.STLLoader || !THREE.OrbitControls){ heroFallback('three or STLLoader missing'); return; }
     let renderer;
     try { renderer = makeRenderer(canvas); } catch(e){ heroFallback(e); return; }
     try {
@@ -938,36 +1052,45 @@
     controls.enableZoom=false; controls.enablePan=false; controls.enableDamping=true; controls.dampingFactor=.08;
     controls.autoRotate = false; controls.target.set(0,0,0);
     controls.minPolarAngle = .5; controls.maxPolarAngle = 1.6;
-    // ambient motion: a slow sway that keeps the LED face toward you, instead of a spin that would
-    // show the open back half the time. Any drag hands the housing over to you.
-    let sway = !reduced; controls.addEventListener('start', function(){ sway = false; });
-
-    function size(){ const w=stage.clientWidth, h=stage.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
-    size(); addEventListener('resize', size);
-    heroOk = true;
+    controls.enableDamping = false;
+    function size(){
+      const w=stage.clientWidth, h=stage.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); frame();
+    }
+    addEventListener('resize', size);
+    document.getElementById('housingModel').addEventListener('toggle', size);
     const off = new THREE.Color(0x1a2620);
-    function frame(now){
-      if (sway) group.rotation.y = Math.sin(now/2600) * .55, group.rotation.x = Math.sin(now/4100) * .08;
-      const cells = cellsNow;
+    function frame(){
+      const cells = barState(Number(slider.value), profiles.r53);
       let lit=0, acc=[0,0,0];
       cells.forEach((cc,i)=>{
         if (cc){ leds[i].material.color.setRGB(cc[0]/255,cc[1]/255,cc[2]/255); glows[i].material.color.setRGB(cc[0]/255,cc[1]/255,cc[2]/255); glows[i].material.opacity=.9; lit++; acc[0]+=cc[0];acc[1]+=cc[1];acc[2]+=cc[2]; }
         else { leds[i].material.color.copy(off); glows[i].material.opacity=0; }
       });
       if (lit){ lamp.color.setRGB(acc[0]/lit/255,acc[1]/lit/255,acc[2]/lit/255); lamp.intensity = .25 + lit*.22; } else lamp.intensity = 0;
-      controls.update(); renderer.render(scene,camera); requestAnimationFrame(frame);
+      renderer.render(scene,camera);
     }
-    requestAnimationFrame(frame);
-    } catch(e){ heroOk = false; heroFallback(e); }
+    controls.addEventListener('change', frame);
+    slider.addEventListener('input', frame);
+    picker.addEventListener('change', frame);
+    size();
+    } catch(e){ heroFallback(e); }
     }, function(e){ heroFallback(e); });
-    } catch(e){ heroOk = false; heroFallback(e); }
-  })();
+    } catch(e){ heroFallback(e); }
+  }
+  const housingModel = document.getElementById('housingModel');
+  housingModel.addEventListener('toggle', function loadModel() {
+    if (!housingModel.open) return;
+    housingModel.removeEventListener('toggle', loadModel);
+    startHousing();
+  });
 
   /* ---------- board viewer: the KiCad GLB, started when it scrolls into view ---------- */
   (function board(){
     const box = document.getElementById('boardViewer'); const canvas = document.getElementById('board3d');
     const loading = document.getElementById('boardLoading');
-    if (typeof THREE === 'undefined' || !THREE.GLTFLoader){ document.getElementById('boardFallback').hidden=false; loading.classList.add('off'); return; }
+    if (typeof THREE === 'undefined' || !THREE.GLTFLoader || !THREE.OrbitControls){ document.getElementById('boardFallback').hidden=false; loading.classList.add('off'); return; }
     let started=false, visible=false, renderer, scene, camera, controls, boardRadius=0;
     function fitBoard(){
       if (!boardRadius) return;
